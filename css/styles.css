@@ -1,0 +1,183 @@
+/* Subtle Framer-Motion-inspired surface, logo wordmark, sheen, marquee, and spotlight styling */
+
+.hero-wash {
+  background:
+    radial-gradient(60% 70% at 80% 10%, rgba(217, 155, 22, 0.09) 0%, rgba(217, 155, 22, 0) 70%),
+    radial-gradient(50% 60% at 15% 15%, rgba(15, 37, 87, 0.055) 0%, rgba(15, 37, 87, 0) 70%),
+    radial-gradient(40% 50% at 50% 60%, rgba(15, 139, 125, 0.035) 0%, rgba(15, 139, 125, 0) 70%);
+}
+
+/* Logo-faithful "in need" wordmark with golden dot on "i" & subtle golden swoosh */
+.brand-wordmark {
+  padding-bottom: 4px;
+}
+
+.brand-i-dot {
+  position: absolute;
+  top: 0.03em;
+  left: 50%;
+  width: 0.19em;
+  height: 0.19em;
+  transform: translateX(-48%);
+  border-radius: 9999px;
+  background: radial-gradient(circle at 35% 35%, #f9db70 0%, #eeb42b 55%, #d99b16 100%);
+  box-shadow: 0 0 6px rgba(238, 180, 43, 0.4);
+}
+
+.brand-swoosh {
+  position: absolute;
+  left: 1px;
+  bottom: 0;
+  width: calc(100% - 2px);
+  height: 6px;
+  pointer-events: none;
+}
+
+/* Navbar state on scroll */
+#navbar.navbar-scrolled {
+  background-color: rgba(252, 251, 248, 0.88);
+  border-bottom-color: rgba(203, 214, 236, 0.55);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+/* Subtle nav link underline animation */
+.nav-link::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 1.5px;
+  background: linear-gradient(90deg, #0f2557, #d99b16);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.nav-link:hover::after {
+  transform: scaleX(1);
+}
+
+/* 3D Perspective Container */
+.perspective-container {
+  perspective: 1000px;
+}
+
+#hero-tilt-card {
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+/* Subtle Pointer & Tap Card Spotlight */
+.spotlight-card {
+  position: relative;
+  overflow: hidden;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.spotlight-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.35s ease;
+  background: radial-gradient(
+    240px circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
+    rgba(217, 155, 22, 0.1),
+    rgba(15, 37, 87, 0.03) 45%,
+    transparent 75%
+  );
+}
+
+.spotlight-card:hover::before,
+.spotlight-card.is-tapped::before {
+  opacity: 1;
+}
+
+/* Subtle Google Play Badge Sheen Sweep (works on desktop hover AND subtly periodic for mobile) */
+.sheen-button {
+  position: relative;
+  overflow: hidden;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.sheen-button::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -120%;
+  width: 60%;
+  height: 100%;
+  background: linear-gradient(
+    110deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.16) 50%,
+    transparent 100%
+  );
+  transition: left 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+}
+
+.sheen-button:hover::after {
+  left: 140%;
+}
+
+.auto-sheen::after {
+  animation: autoSheenSweep 5.8s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+@keyframes autoSheenSweep {
+  0%,
+  72% {
+    left: -120%;
+  }
+  100% {
+    left: 145%;
+  }
+}
+
+/* Dual-Audience Switcher Tabs */
+.audience-tab {
+  color: #475569;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.audience-tab:hover {
+  color: #0f2557;
+}
+
+.audience-tab.active {
+  color: #ffffff;
+}
+
+/* Continuous Calm Marquee Ribbon */
+.marquee-track {
+  animation: marqueeScroll 36s linear infinite;
+}
+
+.marquee-track:hover {
+  animation-play-state: paused;
+}
+
+@keyframes marqueeScroll {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track,
+  .auto-sheen::after {
+    animation: none;
+  }
+
+  .sheen-button::after {
+    display: none;
+  }
+}

@@ -1,0 +1,708 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth overflow-x-clip">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>IN-NEED — Trusted Youth & Verified Professionals | Coming Soon on Google Play</title>
+  <meta
+    name="description"
+    content="IN-NEED by Youth Resource Company Pvt. Ltd. connects families, events, and institutions across India with KYC-verified youth, NCC/NSS volunteers, and professionals. Coming soon to Google Play Store."
+  />
+
+  <!-- Favicon using brand logo -->
+  <link rel="icon" type="image/jpeg" href="./assets/logo.jpeg" />
+
+  <!-- Fonts: Playfair Display (matching logo serif) & Plus Jakarta Sans (clean UI) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600;1,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            navy: {
+              50: '#F4F6FB',
+              100: '#E8EDF7',
+              200: '#CBD6EC',
+              600: '#1E4E9C',
+              700: '#163B7A',
+              800: '#122C63',
+              900: '#0F2557',
+              950: '#09173A',
+            },
+            gold: {
+              50: '#FEF9EC',
+              100: '#FDF0CE',
+              200: '#F9DF9B',
+              300: '#F4CA5E',
+              400: '#EEB42B',
+              500: '#D99B16',
+              600: '#B57D0D',
+            },
+            tealbrand: {
+              50: '#EFFAF8',
+              100: '#D6F2EE',
+              600: '#0F8B7D',
+            },
+            coralbrand: {
+              50: '#FDF3F1',
+              600: '#D45338',
+            },
+            ivory: {
+              50: '#FCFBF8',
+              100: '#F7F4ED',
+            },
+          },
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'system-ui', '-apple-system', 'sans-serif'],
+            serif: ['"Playfair Display"', 'Georgia', 'serif'],
+          },
+          boxShadow: {
+            soft: '0 10px 40px -15px rgba(15, 37, 87, 0.08)',
+            card: '0 4px 24px -6px rgba(15, 37, 87, 0.06)',
+            goldglow: '0 16px 40px -12px rgba(217, 155, 22, 0.24)',
+          },
+        },
+      },
+    };
+  </script>
+
+  <!-- Custom Styles -->
+  <link rel="stylesheet" href="./css/styles.css" />
+</head>
+<body class="overflow-x-clip bg-ivory-50 text-slate-700 font-sans antialiased selection:bg-gold-100 selection:text-navy-900">
+  <!-- Scroll Progress Hairline -->
+  <div id="scroll-progress" class="fixed inset-x-0 top-0 z-50 h-[2.5px] origin-left scale-x-0 bg-gradient-to-r from-navy-900 via-gold-500 to-tealbrand-600"></div>
+
+  <!-- Subtle ambient top wash -->
+  <div class="pointer-events-none fixed inset-x-0 top-0 -z-10 h-[560px] hero-wash"></div>
+
+  <!-- ================= NAVBAR ================= -->
+  <header
+    id="navbar"
+    class="sticky top-0 z-40 border-b border-transparent transition-all duration-300"
+  >
+    <div class="mx-auto flex max-w-6xl items-center justify-between gap-2 px-3.5 py-3 sm:gap-4 sm:px-8 sm:py-3.5">
+      <!-- Brand Lockup matching Logo Wordmark -->
+      <a href="#top" class="group flex min-w-0 shrink-0 items-center gap-2 focus:outline-none sm:gap-3">
+        <img
+          src="./assets/logo.jpeg"
+          alt="IN-NEED App Logo"
+          class="h-8 w-8 shrink-0 rounded-xl border border-gold-300/60 object-cover shadow-sm transition-transform duration-300 group-hover:scale-[1.05] sm:h-10 sm:w-10"
+        />
+        <div class="leading-none">
+          <span class="brand-wordmark relative inline-block font-serif text-[19px] font-bold tracking-[-0.025em] text-navy-900 sm:text-[24px]">
+            <span class="relative inline-block">
+              &#x0131;<span class="brand-i-dot" aria-hidden="true"></span>
+            </span>n need
+            <svg class="brand-swoosh" viewBox="0 0 92 7" fill="none" aria-hidden="true">
+              <path d="M2 4.5C28 1 62 1 90 5" stroke="url(#brandSwooshGrad)" stroke-width="1.6" stroke-linecap="round"/>
+              <defs>
+                <linearGradient id="brandSwooshGrad" x1="2" y1="3" x2="90" y2="3" gradientUnits="userSpaceOnUse">
+                  <stop stop-color="#D99B16" stop-opacity="0.25"/>
+                  <stop offset="0.5" stop-color="#EEB42B"/>
+                  <stop offset="1" stop-color="#D99B16" stop-opacity="0.2"/>
+                </linearGradient>
+              </defs>
+            </svg>
+          </span>
+          <span class="mt-1 block text-[8px] font-medium uppercase tracking-[0.11em] text-slate-500 sm:text-[10px] sm:tracking-[0.14em]">
+            Youth Resource Co.
+          </span>
+        </div>
+      </a>
+
+      <!-- Minimal Nav Links -->
+      <nav class="hidden items-center gap-7 text-sm font-medium text-slate-600 md:flex">
+        <a href="#about" class="nav-link relative py-1 transition-colors hover:text-navy-900">About</a>
+        <a href="#services" class="nav-link relative py-1 transition-colors hover:text-navy-900">Services</a>
+        <a href="#trust" class="nav-link relative py-1 transition-colors hover:text-navy-900">Trust &amp; Safety</a>
+        <a href="#play-store" class="nav-link relative py-1 transition-colors hover:text-navy-900">Play Store</a>
+      </nav>
+
+      <!-- Subtle Coming to Play Store Pill (Responsive, fits cleanly even at 320px) -->
+      <a
+        href="#play-store"
+        class="pressable inline-flex max-w-full shrink-0 items-center gap-1.5 rounded-full border border-gold-200/90 bg-white/90 px-2.5 py-1.5 text-[10.5px] font-semibold text-navy-900 shadow-sm backdrop-blur transition-all hover:border-gold-400 hover:shadow sm:gap-2 sm:px-3.5 sm:text-xs"
+      >
+        <span class="relative flex h-2 w-2 shrink-0">
+          <span class="absolute inline-flex h-full w-full animate-ping rounded-full bg-gold-400 opacity-75"></span>
+          <span class="relative inline-flex h-2 w-2 rounded-full bg-gold-500"></span>
+        </span>
+        <span class="hidden whitespace-nowrap min-[375px]:inline">Coming to Play Store</span>
+        <span class="whitespace-nowrap min-[375px]:hidden">Play Store Soon</span>
+      </a>
+    </div>
+  </header>
+
+  <main id="top" class="overflow-x-clip">
+    <!-- ================= HERO SECTION ================= -->
+    <section class="relative overflow-hidden pt-8 pb-14 sm:pt-14 sm:pb-16 lg:pt-16 lg:pb-20">
+      <div class="mx-auto max-w-6xl px-4 sm:px-8">
+        <div class="grid items-center gap-10 lg:grid-cols-12 lg:gap-10">
+          <!-- Left Column: Concise Pitch & Interactive Highlights -->
+          <div class="min-w-0 lg:col-span-7">
+            <!-- Play Store Announcement Eyebrow -->
+            <div
+              data-hero-stagger
+              class="inline-flex max-w-full flex-wrap items-center gap-1.5 rounded-full border border-navy-200/80 bg-white/90 px-3 py-1.5 text-[11px] font-semibold text-navy-900 shadow-sm backdrop-blur sm:gap-2 sm:px-3.5 sm:text-xs"
+            >
+              <svg class="h-3.5 w-3.5 shrink-0 text-tealbrand-600" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M4.5 2.75a1.5 1.5 0 0 0-2.25 1.3v15.9a1.5 1.5 0 0 0 2.25 1.3l14.25-7.95a1.5 1.5 0 0 0 0-2.6L4.5 2.75Z" />
+              </svg>
+              <span>Launching Soon on Google Play</span>
+              <span class="h-1 w-1 shrink-0 rounded-full bg-gold-500"></span>
+              <span class="text-gold-600">India</span>
+            </div>
+
+            <!-- Headline -->
+            <h1
+              data-hero-stagger
+              class="mt-4 text-[1.875rem] font-bold leading-[1.15] tracking-tight text-navy-900 sm:mt-5 sm:text-5xl sm:leading-[1.12]"
+            >
+              Verified Youth &amp; Specialists,
+              <span class="relative inline-block font-serif italic font-semibold text-navy-700">
+                Ready When You Are.
+                <span
+                  id="hero-underline"
+                  class="absolute -bottom-0.5 left-0 h-[2.5px] w-full origin-left scale-x-0 rounded-full bg-gradient-to-r from-gold-500 to-gold-300"
+                ></span>
+              </span>
+            </h1>
+
+            <!-- Concise Description -->
+            <p data-hero-stagger class="mt-4 max-w-xl text-sm leading-relaxed text-slate-600 sm:mt-5 sm:text-lg">
+              <strong class="font-semibold text-navy-900">IN-NEED</strong> connects families, events, and institutions with
+              <strong class="font-medium text-navy-800">KYC-verified youth, NCC/NSS volunteers, and licensed professionals</strong>—for everyday errands, event hospitality, substitute staffing, and expert consultations.
+            </p>
+
+            <!-- Action Row: Play Store Badge + Explore CTA -->
+            <div data-hero-stagger class="mt-6 flex flex-wrap items-center gap-3 sm:mt-7 sm:gap-3.5">
+              <a
+                href="#play-store"
+                class="sheen-button auto-sheen pressable group inline-flex items-center gap-3 rounded-xl border border-navy-900/15 bg-navy-900 px-4 py-2.5 text-white shadow-soft transition-all duration-300 hover:-translate-y-0.5 hover:bg-navy-950 sm:px-5 sm:py-3"
+              >
+                <svg class="h-6 w-6 shrink-0 transition-transform duration-300 group-hover:scale-110" viewBox="0 0 24 24" aria-hidden="true">
+                  <path fill="#34A853" d="M3.6 2.3c-.4.4-.6 1-.6 1.8v15.8c0 .8.2 1.4.6 1.8l.1.1 8.9-8.9v-.2L3.7 2.2l-.1.1z" />
+                  <path fill="#FBBC05" d="m15.5 15.8-2.9-2.9v-.2l2.9-2.9.1.1 3.5 2c1 .6 1 1.5 0 2.1l-3.5 2-.1-.1z" />
+                  <path fill="#EA4335" d="M15.6 15.7 12.6 12.7 3.6 21.7c.3.3.9.4 1.6 0l10.4-6z" />
+                  <path fill="#4285F4" d="M15.6 8.3 5.2 2.3c-.7-.4-1.3-.3-1.6 0l9 9 3-3z" />
+                </svg>
+                <div class="text-left leading-tight">
+                  <span class="block text-[9px] font-medium uppercase tracking-wider text-gold-300">
+                    Coming Soon On
+                  </span>
+                  <span class="block text-sm font-semibold tracking-tight text-white">
+                    Google Play
+                  </span>
+                </div>
+              </a>
+
+              <a
+                href="#services"
+                class="pressable group inline-flex items-center gap-2 rounded-xl border border-slate-200/90 bg-white px-4 py-3 text-xs font-semibold text-navy-900 shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:border-gold-300 hover:shadow-card sm:px-5 sm:py-3.5 sm:text-sm"
+              >
+                <span>Explore 5 Pillars</span>
+                <svg class="h-4 w-4 text-gold-600 transition-transform duration-300 group-hover:translate-x-1" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3" />
+                </svg>
+              </a>
+            </div>
+
+            <!-- Subtle Animated Highlights Strip -->
+            <div data-hero-stagger class="mt-7 grid max-w-xl grid-cols-3 gap-2 sm:mt-8 sm:gap-3">
+              <div class="spotlight-card pressable rounded-xl border border-slate-200/75 bg-white/85 p-2.5 backdrop-blur transition-all hover:border-gold-300/80 sm:px-3.5 sm:py-3">
+                <span class="block text-xs font-bold text-navy-900 sm:text-sm">100% KYC</span>
+                <span class="mt-0.5 block text-[10px] leading-tight text-slate-500 sm:text-[11px]">Verified IDs</span>
+              </div>
+              <div class="spotlight-card pressable rounded-xl border border-slate-200/75 bg-white/85 p-2.5 backdrop-blur transition-all hover:border-gold-300/80 sm:px-3.5 sm:py-3">
+                <span class="block text-xs font-bold text-navy-900 sm:text-sm">5 Pillars</span>
+                <span class="mt-0.5 block text-[10px] leading-tight text-slate-500 sm:text-[11px]">Home &amp; Experts</span>
+              </div>
+              <div class="spotlight-card pressable rounded-xl border border-slate-200/75 bg-white/85 p-2.5 backdrop-blur transition-all hover:border-gold-300/80 sm:px-3.5 sm:py-3">
+                <span class="block text-xs font-bold text-navy-900 sm:text-sm">Live SOS</span>
+                <span class="mt-0.5 block text-[10px] leading-tight text-slate-500 sm:text-[11px]">QR &amp; Safety</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Column: 3D Tilt & Floating Logo Showcase Card -->
+          <div class="min-w-0 lg:col-span-5" data-hero-card>
+            <div id="hero-tilt-wrapper" class="perspective-container relative mx-auto w-full max-w-md">
+              <!-- Soft Breathing Gold + Navy Decorative Halo -->
+              <div id="hero-halo" class="pointer-events-none absolute -inset-2 rounded-[2rem] bg-gradient-to-br from-gold-200/60 via-white to-navy-100/70 blur-2xl sm:-inset-4"></div>
+
+              <div
+                id="hero-tilt-card"
+                class="relative rounded-[1.5rem] border border-gold-200/75 bg-white/95 p-4 shadow-goldglow backdrop-blur transition-shadow duration-300 sm:rounded-[1.85rem] sm:p-7"
+              >
+                <!-- App Header Mini Bar with Animated Live Ticker -->
+                <div class="mb-4 flex items-center justify-between gap-2 border-b border-slate-100 pb-3 sm:mb-5 sm:pb-3.5">
+                  <div class="flex min-w-0 items-center gap-2">
+                    <span class="relative flex h-2 w-2 shrink-0">
+                      <span class="absolute inline-flex h-full w-full animate-ping rounded-full bg-tealbrand-600 opacity-60"></span>
+                      <span class="relative inline-flex h-2 w-2 rounded-full bg-tealbrand-600"></span>
+                    </span>
+                    <span class="truncate text-xs font-semibold text-navy-900">IN-NEED App</span>
+                  </div>
+                  <span
+                    id="live-ticker-pill"
+                    class="shrink-0 rounded-full border border-gold-200/70 bg-gold-50 px-2.5 py-0.5 text-[10px] font-semibold text-gold-600 sm:text-[11px]"
+                  >
+                    QR Digital ID
+                  </span>
+                </div>
+
+                <!-- Centered Floating Official Logo -->
+                <div class="flex justify-center">
+                  <div id="logo-float-box" class="relative rounded-[24px] bg-gradient-to-b from-gold-100/70 to-white p-1.5 shadow-card sm:rounded-[28px]">
+                    <img
+                      src="./assets/logo.jpeg"
+                      alt="IN-NEED Official App Icon — Connecting Talent and Everyday Help"
+                      class="h-44 w-44 rounded-[20px] object-cover sm:h-64 sm:w-64 sm:rounded-[24px]"
+                    />
+                  </div>
+                </div>
+
+                <!-- Animated Live Status Preview Bar -->
+                <div class="mt-4 rounded-xl border border-navy-100/80 bg-navy-50/50 px-3 py-2.5 sm:mt-5 sm:px-3.5">
+                  <div class="flex items-center justify-between text-[10px] font-medium text-slate-500 sm:text-[11px]">
+                    <span>Platform Snapshot</span>
+                    <span class="font-semibold text-tealbrand-600">Live Ready</span>
+                  </div>
+                  <div id="snapshot-rotator" class="mt-1 truncate text-xs font-semibold text-navy-900">
+                    Verified Worker Checked In · Punctuality 99%
+                  </div>
+                </div>
+
+                <!-- Compact Trust Chips -->
+                <div class="mt-3 grid grid-cols-2 gap-2 text-left sm:gap-2.5">
+                  <div class="rounded-xl border border-slate-100 bg-ivory-50/80 p-2.5 sm:p-3">
+                    <div class="flex items-center gap-1.5 text-[11px] font-semibold text-navy-900 sm:gap-2 sm:text-xs">
+                      <svg class="h-3.5 w-3.5 shrink-0 text-navy-600 sm:h-4 sm:w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75 11.25 15 15 9.75m-3-7.036A11.959 11.959 0 0 1 3.598 6 11.99 11.99 0 0 0 3 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285Z" />
+                      </svg>
+                      QR Verified ID
+                    </div>
+                    <p class="mt-1 text-[10px] leading-snug text-slate-500 sm:text-[11px]">
+                      Scannable digital badge on-site.
+                    </p>
+                  </div>
+
+                  <div class="rounded-xl border border-gold-200/50 bg-gold-50/60 p-2.5 sm:p-3">
+                    <div class="flex items-center gap-1.5 text-[11px] font-semibold text-navy-900 sm:gap-2 sm:text-xs">
+                      <svg class="h-3.5 w-3.5 shrink-0 text-gold-600 sm:h-4 sm:w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M11.48 3.499a.562.562 0 0 1 1.04 0l2.125 5.111a.563.563 0 0 0 .475.345l5.518.442c.499.04.701.663.321.988l-4.204 3.602a.563.563 0 0 0-.182.557l1.285 5.385a.562.562 0 0 1-.84.61l-4.725-2.885a.562.562 0 0 0-.586 0L6.982 20.54a.562.562 0 0 1-.84-.61l1.285-5.386a.562.562 0 0 0-.182-.557l-4.204-3.602a.562.562 0 0 1 .321-.988l5.518-.442a.563.563 0 0 0 .475-.345L11.48 3.5Z" />
+                      </svg>
+                      NCC / NSS Priority
+                    </div>
+                    <p class="mt-1 text-[10px] leading-snug text-slate-500 sm:text-[11px]">
+                      Disciplined student talent.
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= SUBTLE LIVE CAPABILITIES MARQUEE ================= -->
+    <div class="overflow-hidden border-y border-slate-200/70 bg-white/75 py-3 backdrop-blur-sm" aria-hidden="true">
+      <div class="marquee-track flex w-max items-center gap-8 text-xs font-medium tracking-wide text-slate-500">
+        <span class="flex items-center gap-2"><span class="h-1.5 w-1.5 rounded-full bg-gold-500"></span>Event &amp; Guest Hospitality</span>
+        <span class="flex items-center gap-2"><span class="h-1.5 w-1.5 rounded-full bg-navy-600"></span>Hospital &amp; Elderly Care</span>
+        <span class="flex items-center gap-2"><span class="h-1.5 w-1.5 rounded-full bg-tealbrand-600"></span>Substitute &amp; Buffer Teachers</span>
+        <span class="flex items-center gap-2"><span class="h-1.5 w-1.5 rounded-full bg-gold-500"></span>Advocates, Doctors &amp; Counselors</span>
+        <span class="flex items-center gap-2"><span class="h-1.5 w-1.5 rounded-full bg-navy-600"></span>Everyday Household Assistance</span>
+        <span class="flex items-center gap-2"><span class="h-1.5 w-1.5 rounded-full bg-tealbrand-600"></span>Verified Public Portfolios</span>
+        <span class="flex items-center gap-2"><span class="h-1.5 w-1.5 rounded-full bg-gold-500"></span>Dress Code &amp; Language Match</span>
+        <span class="flex items-center gap-2"><span class="h-1.5 w-1.5 rounded-full bg-navy-600"></span>QR Digital ID &amp; SOS Safety</span>
+        <!-- Duplicate track for seamless loop -->
+        <span class="flex items-center gap-2"><span class="h-1.5 w-1.5 rounded-full bg-gold-500"></span>Event &amp; Guest Hospitality</span>
+        <span class="flex items-center gap-2"><span class="h-1.5 w-1.5 rounded-full bg-navy-600"></span>Hospital &amp; Elderly Care</span>
+        <span class="flex items-center gap-2"><span class="h-1.5 w-1.5 rounded-full bg-tealbrand-600"></span>Substitute &amp; Buffer Teachers</span>
+        <span class="flex items-center gap-2"><span class="h-1.5 w-1.5 rounded-full bg-gold-500"></span>Advocates, Doctors &amp; Counselors</span>
+        <span class="flex items-center gap-2"><span class="h-1.5 w-1.5 rounded-full bg-navy-600"></span>Everyday Household Assistance</span>
+        <span class="flex items-center gap-2"><span class="h-1.5 w-1.5 rounded-full bg-tealbrand-600"></span>Verified Public Portfolios</span>
+        <span class="flex items-center gap-2"><span class="h-1.5 w-1.5 rounded-full bg-gold-500"></span>Dress Code &amp; Language Match</span>
+        <span class="flex items-center gap-2"><span class="h-1.5 w-1.5 rounded-full bg-navy-600"></span>QR Digital ID &amp; SOS Safety</span>
+      </div>
+    </div>
+
+    <!-- ================= ABOUT / DUAL AUDIENCE SWITCHER ================= -->
+    <section id="about" class="bg-white py-14 sm:py-16">
+      <div class="mx-auto max-w-6xl px-4 sm:px-8">
+        <div class="flex flex-col justify-between gap-6 md:flex-row md:items-end">
+          <div class="max-w-2xl" data-scroll-fade>
+            <span class="text-xs font-semibold uppercase tracking-[0.16em] text-gold-600">
+              What Is IN-NEED
+            </span>
+            <h2 class="mt-2 text-2xl font-bold tracking-tight text-navy-900 sm:text-3xl">
+              One Trusted Bridge Between Everyday Needs &amp; Skilled Youth
+            </h2>
+            <p class="mt-2.5 text-sm leading-relaxed text-slate-600 sm:text-base">
+              Built by <strong class="font-medium text-navy-900">Youth Resource Company Pvt. Ltd.</strong>, IN-NEED replaces unverified referrals with transparent portfolios, verified credentials, and dependable on-time support.
+            </p>
+          </div>
+
+          <!-- Interactive Dual-Audience Tab with Gliding Motion Pill -->
+          <div
+            id="audience-tab-bar"
+            class="relative inline-flex max-w-full self-start rounded-full border border-slate-200 bg-ivory-50 p-1 text-[11px] font-semibold shadow-sm sm:text-xs"
+          >
+            <span
+              id="audience-pill-bg"
+              class="pointer-events-none absolute top-1 bottom-1 left-1 rounded-full bg-navy-900 shadow-sm"
+            ></span>
+            <button
+              type="button"
+              id="tab-clients"
+              data-audience="clients"
+              class="audience-tab active relative z-10 whitespace-nowrap rounded-full px-3 py-2 transition-colors duration-200 sm:px-4"
+            >
+              For Families &amp; Clients
+            </button>
+            <button
+              type="button"
+              id="tab-talent"
+              data-audience="talent"
+              class="audience-tab relative z-10 whitespace-nowrap rounded-full px-3 py-2 transition-colors duration-200 sm:px-4"
+            >
+              For Youth &amp; Pros
+            </button>
+          </div>
+        </div>
+
+        <!-- Panel 1: Clients & Families -->
+        <div id="panel-clients" class="audience-panel mt-8 grid gap-4 sm:grid-cols-3" data-stagger-group>
+          <div class="spotlight-card pressable rounded-2xl border border-slate-200/75 bg-ivory-50/70 p-5 transition-all duration-300 hover:-translate-y-1 hover:border-gold-300/80 hover:bg-white hover:shadow-card" data-stagger-item>
+            <span class="badge-pop inline-flex h-8 w-8 items-center justify-center rounded-lg bg-navy-900 text-xs font-bold text-gold-300">
+              01
+            </span>
+            <h3 class="mt-3.5 text-base font-semibold text-navy-900">Compare Verified Portfolios</h3>
+            <p class="mt-1.5 text-sm leading-relaxed text-slate-600">
+              Browse verified photos, degrees, languages, ratings, punctuality scores, and preferred dress codes before booking.
+            </p>
+          </div>
+
+          <div class="spotlight-card pressable rounded-2xl border border-slate-200/75 bg-ivory-50/70 p-5 transition-all duration-300 hover:-translate-y-1 hover:border-gold-300/80 hover:bg-white hover:shadow-card" data-stagger-item>
+            <span class="badge-pop inline-flex h-8 w-8 items-center justify-center rounded-lg bg-navy-900 text-xs font-bold text-gold-300">
+              02
+            </span>
+            <h3 class="mt-3.5 text-base font-semibold text-navy-900">Book Across 5 Key Pillars</h3>
+            <p class="mt-1.5 text-sm leading-relaxed text-slate-600">
+              From hospital visits, elderly care, and event hosting to substitute teachers or legal &amp; medical consultations.
+            </p>
+          </div>
+
+          <div class="spotlight-card pressable rounded-2xl border border-slate-200/75 bg-ivory-50/70 p-5 transition-all duration-300 hover:-translate-y-1 hover:border-gold-300/80 hover:bg-white hover:shadow-card" data-stagger-item>
+            <span class="badge-pop inline-flex h-8 w-8 items-center justify-center rounded-lg bg-navy-900 text-xs font-bold text-gold-300">
+              03
+            </span>
+            <h3 class="mt-3.5 text-base font-semibold text-navy-900">Track Live With Peace of Mind</h3>
+            <p class="mt-1.5 text-sm leading-relaxed text-slate-600">
+              Verify arrival with QR Digital ID &amp; check-in codes, follow real-time status updates, and access instant SOS safety support.
+            </p>
+          </div>
+        </div>
+
+        <!-- Panel 2: Youth & Professionals -->
+        <div id="panel-talent" class="audience-panel mt-8 hidden grid gap-4 sm:grid-cols-3">
+          <div class="spotlight-card pressable rounded-2xl border border-slate-200/75 bg-ivory-50/70 p-5 transition-all duration-300 hover:-translate-y-1 hover:border-gold-300/80 hover:bg-white hover:shadow-card" data-talent-card>
+            <span class="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-gold-500 text-xs font-bold text-navy-950">
+              01
+            </span>
+            <h3 class="mt-3.5 text-base font-semibold text-navy-900">Instant Profile &amp; Verification</h3>
+            <p class="mt-1.5 text-sm leading-relaxed text-slate-600">
+              Sign in smoothly with Google, upload your ID, degree, or NCC/NSS certificate, and receive an auto-generated public portfolio.
+            </p>
+          </div>
+
+          <div class="spotlight-card pressable rounded-2xl border border-slate-200/75 bg-ivory-50/70 p-5 transition-all duration-300 hover:-translate-y-1 hover:border-gold-300/80 hover:bg-white hover:shadow-card" data-talent-card>
+            <span class="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-gold-500 text-xs font-bold text-navy-950">
+              02
+            </span>
+            <h3 class="mt-3.5 text-base font-semibold text-navy-900">Work On Your Schedule</h3>
+            <p class="mt-1.5 text-sm leading-relaxed text-slate-600">
+              Toggle <em>Available Now</em> or set buffer hours around college lectures, coaching, or clinic schedules—you stay in control.
+            </p>
+          </div>
+
+          <div class="spotlight-card pressable rounded-2xl border border-slate-200/75 bg-ivory-50/70 p-5 transition-all duration-300 hover:-translate-y-1 hover:border-gold-300/80 hover:bg-white hover:shadow-card" data-talent-card>
+            <span class="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-gold-500 text-xs font-bold text-navy-950">
+              03
+            </span>
+            <h3 class="mt-3.5 text-base font-semibold text-navy-900">Build Reputation &amp; Income</h3>
+            <p class="mt-1.5 text-sm leading-relaxed text-slate-600">
+              Share your verified IN-NEED portfolio link anywhere, track earnings transparently, and grow your reliability rating.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 5 SERVICE PILLARS ================= -->
+    <section id="services" class="border-t border-slate-200/70 py-14 sm:py-16">
+      <div class="mx-auto max-w-6xl px-4 sm:px-8">
+        <div class="mx-auto max-w-2xl text-center" data-scroll-fade>
+          <span class="text-xs font-semibold uppercase tracking-[0.16em] text-gold-600">
+            5 Core Service Pillars
+          </span>
+          <h2 class="mt-2 text-2xl font-bold tracking-tight text-navy-900 sm:text-3xl">
+            Dependable Help Across Every Sphere of Life
+          </h2>
+          <p class="mt-2.5 text-sm text-slate-600 sm:text-base">
+            Whether you need dignified event protocol, trusted family assistance, or a verified specialist.
+          </p>
+        </div>
+
+        <div class="mt-9 grid gap-4 sm:grid-cols-2 lg:grid-cols-3" data-stagger-group>
+          <!-- Pillar 1 -->
+          <article data-stagger-item class="spotlight-card pressable group rounded-2xl border border-slate-200/80 bg-white p-6 shadow-card transition-all duration-300 hover:-translate-y-1.5 hover:border-gold-300/80">
+            <div class="badge-pop flex h-10 w-10 items-center justify-center rounded-xl bg-navy-50 text-navy-700 transition-all duration-300 group-hover:scale-105 group-hover:bg-navy-900 group-hover:text-gold-300">
+              <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M18 18.72a9.094 9.094 0 0 0 3.741-.479 3 3 0 0 0-4.682-2.72m.94 3.198.001.031c0 .225-.012.447-.037.666A11.944 11.944 0 0 1 12 21c-2.17 0-4.207-.576-5.963-1.584A6.062 6.062 0 0 1 6 18.719m12 0a5.971 5.971 0 0 0-.941-3.197m0 0A5.995 5.995 0 0 0 12 12.75a5.995 5.995 0 0 0-5.058 2.772m0 0a3 3 0 0 0-4.681 2.72 8.986 8.986 0 0 0 3.74.477m.94-3.197a5.971 5.971 0 0 0-.94 3.197M15 6.75a3 3 0 1 1-6 0 3 3 0 0 1 6 0Zm6 3a2.25 2.25 0 1 1-4.5 0 2.25 2.25 0 0 1 4.5 0Zm-13.5 0a2.25 2.25 0 1 1-4.5 0 2.25 2.25 0 0 1 4.5 0Z" />
+              </svg>
+            </div>
+            <h3 class="mt-4 text-base font-semibold text-navy-900">Guest Receiving &amp; Hospitality</h3>
+            <p class="mt-1.5 text-sm leading-relaxed text-slate-600">
+              Articulate hosts and protocol support for weddings, corporate conferences, seminars, and airport or railway welcomes.
+            </p>
+          </article>
+
+          <!-- Pillar 2 -->
+          <article data-stagger-item class="spotlight-card pressable group rounded-2xl border border-slate-200/80 bg-white p-6 shadow-card transition-all duration-300 hover:-translate-y-1.5 hover:border-gold-300/80">
+            <div class="badge-pop flex h-10 w-10 items-center justify-center rounded-xl bg-tealbrand-50 text-tealbrand-600 transition-all duration-300 group-hover:scale-105 group-hover:bg-tealbrand-600 group-hover:text-white">
+              <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M21 8.25c0-2.485-2.099-4.5-4.688-4.5-1.935 0-3.597 1.126-4.312 2.733-.715-1.607-2.377-2.733-4.313-2.733C5.1 3.75 3 5.765 3 8.25c0 7.22 9 12 9 12s9-4.78 9-12Z" />
+              </svg>
+            </div>
+            <h3 class="mt-4 text-base font-semibold text-navy-900">Family Aid &amp; Personal Errands</h3>
+            <p class="mt-1.5 text-sm leading-relaxed text-slate-600">
+              Caring companions for hospital &amp; court visits, elderly care, daily market errands, and official form-fill assistance.
+            </p>
+          </article>
+
+          <!-- Pillar 3 -->
+          <article data-stagger-item class="spotlight-card pressable group rounded-2xl border border-slate-200/80 bg-white p-6 shadow-card transition-all duration-300 hover:-translate-y-1.5 hover:border-gold-300/80">
+            <div class="badge-pop flex h-10 w-10 items-center justify-center rounded-xl bg-gold-50 text-gold-600 transition-all duration-300 group-hover:scale-105 group-hover:bg-gold-500 group-hover:text-navy-950">
+              <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4.26 10.147a60.438 60.438 0 0 0-.491 6.347A48.62 48.62 0 0 1 12 20.904a48.62 48.62 0 0 1 8.232-4.41 60.46 60.46 0 0 0-.491-6.347m-15.482 0a50.636 50.636 0 0 0-2.658-.813A59.906 59.906 0 0 1 12 3.493a59.903 59.903 0 0 1 10.399 5.84c-.896.248-1.783.52-2.658.814m-15.482 0A50.717 50.717 0 0 1 12 13.489a50.702 50.702 0 0 1 7.74-3.342" />
+              </svg>
+            </div>
+            <h3 class="mt-4 text-base font-semibold text-navy-900">Institutional &amp; Buffer Staffing</h3>
+            <p class="mt-1.5 text-sm leading-relaxed text-slate-600">
+              On-demand substitute teachers for schools &amp; coaching centers, plus reliable temporary staff for offices, shops, and events.
+            </p>
+          </article>
+
+          <!-- Pillar 4 -->
+          <article data-stagger-item class="spotlight-card pressable group rounded-2xl border border-slate-200/80 bg-white p-6 shadow-card transition-all duration-300 hover:-translate-y-1.5 hover:border-gold-300/80 lg:col-span-1">
+            <div class="badge-pop flex h-10 w-10 items-center justify-center rounded-xl bg-navy-50 text-navy-700 transition-all duration-300 group-hover:scale-105 group-hover:bg-navy-900 group-hover:text-gold-300">
+              <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M20.25 14.15v4.25c0 1.094-.787 2.036-1.872 2.18-2.087.277-4.216.42-6.378.42s-4.291-.143-6.378-.42c-1.085-.144-1.872-1.086-1.872-2.18v-4.25m16.5 0a2.18 2.18 0 0 0 .75-1.661V8.706c0-1.081-.768-2.015-1.837-2.175a48.114 48.114 0 0 0-3.413-.387m4.5 8.006c-.194.165-.42.295-.673.38A23.978 23.978 0 0 1 12 15.75c-2.648 0-5.195-.429-7.577-1.22a2.016 2.016 0 0 1-.673-.38m0 0A2.18 2.18 0 0 1 3 12.489V8.706c0-1.081.768-2.015 1.837-2.175a48.111 48.111 0 0 1 3.413-.387m7.5 0V5.25A2.25 2.25 0 0 0 13.5 3h-3a2.25 2.25 0 0 0-2.25 2.25v.894m7.5 0a48.667 48.667 0 0 0-7.5 0" />
+              </svg>
+            </div>
+            <h3 class="mt-4 text-base font-semibold text-navy-900">Verified Specialists</h3>
+            <p class="mt-1.5 text-sm leading-relaxed text-slate-600">
+              Direct appointment booking with verified Advocates, Doctors, Psychiatrists, Psychologists, Counselors, and Educators.
+            </p>
+          </article>
+
+          <!-- Pillar 5 -->
+          <article data-stagger-item class="spotlight-card pressable group rounded-2xl border border-gold-200/80 bg-gradient-to-br from-white via-white to-gold-50/50 p-6 shadow-card transition-all duration-300 hover:-translate-y-1.5 hover:border-gold-400 sm:col-span-2">
+            <div class="flex flex-col justify-between gap-4 sm:flex-row sm:items-start">
+              <div class="min-w-0">
+                <div class="inline-flex items-center gap-2">
+                  <div class="badge-pop flex h-10 w-10 items-center justify-center rounded-xl bg-gold-50 text-gold-600 transition-all duration-300 group-hover:scale-105 group-hover:bg-gold-500 group-hover:text-navy-950">
+                    <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="m2.25 12 8.954-8.955c.44-.439 1.152-.439 1.591 0L21.75 12M4.5 9.75v10.125c0 .621.504 1.125 1.125 1.125H9.75v-4.875c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125V21h4.125c.621 0 1.125-.504 1.125-1.125V9.75M8.25 21h8.25" />
+                    </svg>
+                  </div>
+                  <span class="rounded-full border border-gold-200 bg-white px-2.5 py-0.5 text-[11px] font-semibold text-gold-600">
+                    Everyday Support
+                  </span>
+                </div>
+                <h3 class="mt-4 text-base font-semibold text-navy-900">
+                  Household &amp; Family-Like Youth Assistance
+                </h3>
+                <p class="mt-1.5 max-w-xl text-sm leading-relaxed text-slate-600">
+                  Need a reliable helping hand at home? Verified, respectful youth are ready to step in like a family member for household chores, organizing, and everyday domestic tasks.
+                </p>
+              </div>
+              <div class="flex shrink-0 flex-wrap gap-1.5 sm:max-w-[180px] sm:justify-end">
+                <span class="rounded-full border border-slate-200/80 bg-white px-2.5 py-1 text-[11px] font-medium text-slate-600">Home Chores</span>
+                <span class="rounded-full border border-slate-200/80 bg-white px-2.5 py-1 text-[11px] font-medium text-slate-600">Dress Code Choice</span>
+                <span class="rounded-full border border-slate-200/80 bg-white px-2.5 py-1 text-[11px] font-medium text-slate-600">Local Languages</span>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= TRUST & PLATFORM FEATURES ================= -->
+    <section id="trust" class="border-t border-slate-200/70 bg-white py-14 sm:py-16">
+      <div class="mx-auto max-w-6xl px-4 sm:px-8">
+        <div class="flex flex-col gap-3 md:flex-row md:items-end md:justify-between" data-scroll-fade>
+          <div>
+            <span class="text-xs font-semibold uppercase tracking-[0.16em] text-gold-600">
+              Built for Safety &amp; Clarity
+            </span>
+            <h2 class="mt-2 text-2xl font-bold tracking-tight text-navy-900 sm:text-3xl">
+              Features That Make Every Booking Effortless
+            </h2>
+          </div>
+          <p class="max-w-md text-sm text-slate-600">
+            Every detail inside IN-NEED is crafted around verification, transparency, and real-time accountability.
+          </p>
+        </div>
+
+        <div class="mt-9 grid gap-4 sm:grid-cols-2 lg:grid-cols-4" data-stagger-group>
+          <div data-stagger-item class="spotlight-card pressable group rounded-2xl border border-slate-200/70 bg-ivory-50/60 p-5 transition-all duration-300 hover:-translate-y-1 hover:border-navy-200 hover:bg-white hover:shadow-card">
+            <div class="badge-pop flex h-9 w-9 items-center justify-center rounded-lg bg-navy-900/5 text-navy-900 transition-transform duration-300 group-hover:scale-110">
+              <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15 9h3.75M15 12h3.75M15 15h3.75M4.5 19.5h15a2.25 2.25 0 0 0 2.25-2.25V6.75A2.25 2.25 0 0 0 19.5 4.5h-15a2.25 2.25 0 0 0-2.25 2.25v10.5A2.25 2.25 0 0 0 4.5 19.5Zm6-10.125a1.875 1.875 0 1 1-3.75 0 1.875 1.875 0 0 1 3.75 0Zm1.294 6.336a6.721 6.721 0 0 1-3.17.789 6.721 6.721 0 0 1-3.168-.789 3.376 3.376 0 0 1 6.338 0Z" />
+              </svg>
+            </div>
+            <h3 class="mt-3.5 text-sm font-semibold text-navy-900">KYC &amp; Credential Vault</h3>
+            <p class="mt-1.5 text-xs leading-relaxed text-slate-600">
+              Government IDs, academic degrees, professional licenses, and NCC/NSS certificates reviewed before profiles go live.
+            </p>
+          </div>
+
+          <div data-stagger-item class="spotlight-card pressable group rounded-2xl border border-slate-200/70 bg-ivory-50/60 p-5 transition-all duration-300 hover:-translate-y-1 hover:border-gold-300 hover:bg-white hover:shadow-card">
+            <div class="badge-pop flex h-9 w-9 items-center justify-center rounded-lg bg-gold-50 text-gold-600 transition-transform duration-300 group-hover:scale-110">
+              <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 4.875c0-.621.504-1.125 1.125-1.125h4.5c.621 0 1.125.504 1.125 1.125v4.5c0 .621-.504 1.125-1.125 1.125h-4.5A1.125 1.125 0 0 1 3.75 9.375v-4.5ZM3.75 14.625c0-.621.504-1.125 1.125-1.125h4.5c.621 0 1.125.504 1.125 1.125v4.5c0 .621-.504 1.125-1.125 1.125h-4.5a1.125 1.125 0 0 1-1.125-1.125v-4.5ZM13.5 4.875c0-.621.504-1.125 1.125-1.125h4.5c.621 0 1.125.504 1.125 1.125v4.5c0 .621-.504 1.125-1.125 1.125h-4.5A1.125 1.125 0 0 1 13.5 9.375v-4.5Z" />
+                <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 14.625h2.25v2.25H13.5v-2.25Zm4.5 0h2.25v2.25H18v-2.25Zm-4.5 4.5h2.25v1.125H13.5v-1.125Zm4.5 0h2.25v1.125H18v-1.125Z" />
+              </svg>
+            </div>
+            <h3 class="mt-3.5 text-sm font-semibold text-navy-900">Tamper-Proof Digital ID</h3>
+            <p class="mt-1.5 text-xs leading-relaxed text-slate-600">
+              In-app Digital Worker ID with unique code &amp; scannable QR for instant identity confirmation at homes or venues.
+            </p>
+          </div>
+
+          <div data-stagger-item class="spotlight-card pressable group rounded-2xl border border-slate-200/70 bg-ivory-50/60 p-5 transition-all duration-300 hover:-translate-y-1 hover:border-tealbrand-100 hover:bg-white hover:shadow-card">
+            <div class="badge-pop flex h-9 w-9 items-center justify-center rounded-lg bg-tealbrand-50 text-tealbrand-600 transition-transform duration-300 group-hover:scale-110">
+              <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z" />
+                <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1 1 15 0Z" />
+              </svg>
+            </div>
+            <h3 class="mt-3.5 text-sm font-semibold text-navy-900">Smart Match &amp; Live Tracking</h3>
+            <p class="mt-1.5 text-xs leading-relaxed text-slate-600">
+              Filter by distance, spoken languages, dress preference, and live availability—with real-time job check-in updates.
+            </p>
+          </div>
+
+          <div data-stagger-item class="spotlight-card pressable group rounded-2xl border border-slate-200/70 bg-ivory-50/60 p-5 transition-all duration-300 hover:-translate-y-1 hover:border-coralbrand-50 hover:bg-white hover:shadow-card">
+            <div class="badge-pop flex h-9 w-9 items-center justify-center rounded-lg bg-coralbrand-50 text-coralbrand-600 transition-transform duration-300 group-hover:scale-110">
+              <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m0-10.036A11.959 11.959 0 0 1 3.598 6 11.99 11.99 0 0 0 3 9.75c0 5.592 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.572-.598-3.752h-.152c-3.196 0-6.1-1.249-8.25-3.286Zm0 13.036h.008v.008H12v-.008Z" />
+              </svg>
+            </div>
+            <h3 class="mt-3.5 text-sm font-semibold text-navy-900">SOS Safety &amp; Digital Receipts</h3>
+            <p class="mt-1.5 text-xs leading-relaxed text-slate-600">
+              One-tap SOS live location alert for clients &amp; workers alike, plus instant downloadable PDF booking invoices.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= PLAY STORE LAUNCH BANNER ================= -->
+    <section id="play-store" class="py-14 sm:py-16">
+      <div class="mx-auto max-w-6xl px-4 sm:px-8">
+        <div
+          data-scroll-fade
+          class="relative overflow-hidden rounded-[1.5rem] border border-gold-300/40 bg-navy-900 px-5 py-8 text-white shadow-soft sm:rounded-[2rem] sm:px-10 sm:py-12 lg:px-12"
+        >
+          <!-- Subtle Animated Background Radial Accents -->
+          <div id="banner-glow-gold" class="pointer-events-none absolute -top-24 -right-24 h-64 w-64 rounded-full bg-gold-500/15 blur-3xl sm:h-72 sm:w-72"></div>
+          <div id="banner-glow-blue" class="pointer-events-none absolute -bottom-24 -left-24 h-64 w-64 rounded-full bg-navy-600/35 blur-3xl sm:h-72 sm:w-72"></div>
+
+          <div class="relative flex flex-col items-start justify-between gap-6 lg:flex-row lg:items-center lg:gap-8">
+            <div class="flex min-w-0 flex-col gap-4 sm:flex-row sm:items-center sm:gap-5">
+              <img
+                src="./assets/logo.jpeg"
+                alt="IN-NEED App Icon"
+                class="h-16 w-16 shrink-0 rounded-2xl border-2 border-gold-400/80 object-cover shadow-lg transition-transform duration-500 hover:scale-105 sm:h-20 sm:w-20"
+              />
+              <div class="min-w-0">
+                <div class="inline-flex max-w-full flex-wrap items-center gap-2 rounded-full border border-gold-400/30 bg-white/10 px-3 py-1 text-[10px] font-semibold uppercase tracking-wider text-gold-300 sm:text-[11px]">
+                  <span class="h-1.5 w-1.5 shrink-0 rounded-full bg-gold-400 animate-pulse"></span>
+                  <span>Launching Soon on Android</span>
+                </div>
+                <h2 class="mt-2.5 text-xl font-bold leading-snug tracking-tight text-white sm:text-3xl">
+                  IN-NEED Is Coming Soon to Google Play Store
+                </h2>
+                <p class="mt-1.5 max-w-xl text-xs leading-relaxed text-navy-100/90 sm:text-sm">
+                  Verified talent, public employee portfolios, QR Digital IDs, and instant assistance right in your pocket.
+                </p>
+              </div>
+            </div>
+
+            <!-- Play Store Status Card (Clean & Non-overflowing on all screens) -->
+            <div class="flex w-full shrink-0 flex-col items-start gap-2.5 sm:w-auto lg:items-end">
+              <div class="sheen-button auto-sheen pressable inline-flex max-w-full items-center gap-3 rounded-2xl border border-white/20 bg-white/10 px-4 py-3 backdrop-blur transition-transform duration-300 hover:-translate-y-0.5 sm:gap-3.5 sm:px-5 sm:py-3.5">
+                <svg class="h-7 w-7 shrink-0 sm:h-8 sm:w-8" viewBox="0 0 24 24" aria-hidden="true">
+                  <path fill="#34A853" d="M3.6 2.3c-.4.4-.6 1-.6 1.8v15.8c0 .8.2 1.4.6 1.8l.1.1 8.9-8.9v-.2L3.7 2.2l-.1.1z" />
+                  <path fill="#FBBC05" d="m15.5 15.8-2.9-2.9v-.2l2.9-2.9.1.1 3.5 2c1 .6 1 1.5 0 2.1l-3.5 2-.1-.1z" />
+                  <path fill="#EA4335" d="M15.6 15.7 12.6 12.7 3.6 21.7c.3.3.9.4 1.6 0l10.4-6z" />
+                  <path fill="#4285F4" d="M15.6 8.3 5.2 2.3c-.7-.4-1.3-.3-1.6 0l9 9 3-3z" />
+                </svg>
+                <div class="leading-tight">
+                  <span class="block text-[9px] font-medium uppercase tracking-wider text-gold-300 sm:text-[10px]">
+                    Soon Available On
+                  </span>
+                  <span class="block text-base font-semibold text-white sm:text-lg">Google Play</span>
+                </div>
+              </div>
+              <span class="text-[11px] font-medium text-navy-200/80">
+                Android App &amp; Web Portal · Youth Resource Co.
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ================= FOOTER ================= -->
+  <footer class="border-t border-slate-200/80 bg-white py-8">
+    <div class="mx-auto flex max-w-6xl flex-col items-center justify-between gap-4 px-4 text-center sm:flex-row sm:px-8 sm:text-left">
+      <div class="flex items-center gap-3">
+        <img
+          src="./assets/logo.jpeg"
+          alt="IN-NEED Logo"
+          class="h-8 w-8 shrink-0 rounded-lg border border-gold-300/60 object-cover"
+        />
+        <div>
+          <p class="text-sm font-semibold text-navy-900">
+            IN-NEED <span class="font-normal text-slate-500">by Youth Resource Company Pvt. Ltd.</span>
+          </p>
+          <p class="text-xs text-slate-400">Connecting verified youth, volunteers &amp; professionals across India.</p>
+        </div>
+      </div>
+
+      <p class="text-xs text-slate-400">
+        &copy; <span id="current-year">2026</span> Youth Resource Company Pvt. Ltd. All rights reserved.
+      </p>
+    </div>
+  </footer>
+
+  <!-- Motion (Framer Motion JS engine) + Custom Script -->
+  <script type="module" src="./js/main.js"></script>
+</body>
+</html>
